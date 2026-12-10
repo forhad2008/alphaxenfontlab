@@ -3,7 +3,6 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutDesigner } from './components/AboutDesigner';
 import { FeaturedTypefaces } from './components/FeaturedTypefaces';
-import { TypefacePlayground } from './components/TypefacePlayground';
 import { DesignPhilosophy } from './components/DesignPhilosophy';
 import { FoundryProfile } from './components/FoundryProfile';
 import { ApplicationsSection } from './components/ApplicationsSection';
@@ -29,7 +28,6 @@ export default function App() {
         />
         <AboutDesigner />
         <FeaturedTypefaces />
-        <TypefacePlayground />
         <DesignPhilosophy />
         <FoundryProfile />
         <ApplicationsSection />
