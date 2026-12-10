@@ -14,7 +14,7 @@ export const AboutDesigner: React.FC = () => {
             <div className="relative mx-auto max-w-[340px] sm:max-w-none rounded-2xl overflow-hidden border border-white/12 bg-[#07060f] shadow-[0_20px_50px_rgba(0,0,0,0.85)] group">
               <div className="aspect-[4/5] w-full overflow-hidden relative">
                 <img
-                  src="/photo.png"
+                  src="https://forhad2008.github.io/alphaxenfontlab/photo.png"
                   alt="Abdullaha Forhad, founder and independent typeface designer at Alphaxen Font Lab"
                   className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
