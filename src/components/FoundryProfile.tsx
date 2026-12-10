@@ -17,7 +17,7 @@ export const FoundryProfile: React.FC = () => {
             {/* Left Column: Foundry Identity */}
             <div className="lg:col-span-5 space-y-4 sm:space-y-6">
               <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#a5b4fc]">
-                05 · Independent Type Foundry
+                Independent Type Foundry
               </p>
               <h2 className="font-display font-extrabold text-2xl sm:text-5xl leading-[1.05] tracking-[-0.03em] text-white text-balance">
                 <span className="text-gradient-accent">{DESIGNER_PROFILE.foundryName}</span>

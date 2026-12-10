@@ -260,8 +260,6 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({ onSceneReady }) => {
     const centerpieceRig = new THREE.Group();
     centerpieceGroup.add(centerpieceRig);
     let centerpieceMesh: THREE.Mesh | null = null;
-    let orbitalRing1: THREE.Mesh | null = null;
-    let orbitalRing2: THREE.Mesh | null = null;
     let disposed = false;
 
     const loader = new GLTFLoader();
@@ -288,26 +286,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({ onSceneReady }) => {
           }
         });
 
-        // Dual cosmic orbital rings scaled harmoniously with the refined centerpiece A
-        const ringGeom1 = new THREE.TorusGeometry(2.15, 0.011, 16, 140);
-        const ringGeom2 = new THREE.TorusGeometry(2.55, 0.008, 16, 140);
-        loadedGeometries.push(ringGeom1, ringGeom2);
 
-        const ringMat = new THREE.MeshStandardMaterial({
-          color: 0xddd6fe,
-          metalness: 0.94,
-          roughness: 0.18,
-          emissive: 0x7c3aed,
-          emissiveIntensity: 0.65,
-        });
-
-        orbitalRing1 = new THREE.Mesh(ringGeom1, ringMat);
-        orbitalRing1.rotation.set(Math.PI * 0.44, 0.22, -0.28);
-        centerpieceRig.add(orbitalRing1);
-
-        orbitalRing2 = new THREE.Mesh(ringGeom2, ringMat);
-        orbitalRing2.rotation.set(Math.PI * 0.48, -0.16, 0.18);
-        centerpieceRig.add(orbitalRing2);
 
         // Extract reusable glyph geometries
         const glyphGeometries: THREE.BufferGeometry[] = [];
@@ -513,12 +492,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({ onSceneReady }) => {
           centerpieceMesh.position.y = Math.sin(elapsed * 0.48) * 0.15;
         }
 
-        if (orbitalRing1) {
-          orbitalRing1.rotation.z += dt * 0.038;
-        }
-        if (orbitalRing2) {
-          orbitalRing2.rotation.z -= dt * 0.028;
-        }
+
 
         // 2. Floating glyph debris across 3 depth planes
         for (let i = 0; i < floatingInstances.length; i++) {

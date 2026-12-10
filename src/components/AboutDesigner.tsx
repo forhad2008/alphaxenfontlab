@@ -68,7 +68,7 @@ export const AboutDesigner: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#a5b4fc] mb-2 sm:mb-3">
-                02 · Designer Profile
+                Designer Profile
               </p>
               <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] sm:leading-[1.06] tracking-[-0.025em] text-white text-balance">
                 About Abdullaha Forhad

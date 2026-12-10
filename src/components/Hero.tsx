@@ -24,22 +24,7 @@ export const Hero: React.FC<HeroProps> = ({
       id="home"
       className="relative min-h-screen supports-[height:100dvh]:min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#04030a] pt-24 sm:pt-28 pb-6 sm:pb-8 border-b border-white/10"
     >
-      {/* Layer 0: Vivid Cosmic Purple & Royal Blue Nebula Aura (visible through transparent 3D space) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0"
-      >
-        {/* Right Side: Intense Radiant Purple / Violet Nebula (lights up R, &, g and right A rim) */}
-        <div className="absolute top-[14%] -right-24 w-[880px] h-[880px] rounded-full bg-[radial-gradient(circle,rgba(168,85,247,0.48)_0%,rgba(139,92,246,0.32)_34%,rgba(124,58,237,0.18)_58%,transparent_75%)] blur-[80px]" />
-
-        {/* Left Side: Deep Royal Blue Nebula (lights up X, a, 0 and left A rim) */}
-        <div className="absolute top-[22%] -left-20 w-[780px] h-[780px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.38)_0%,rgba(59,130,246,0.22)_40%,transparent_75%)] blur-[85px]" />
-
-        {/* Center Core: Indigo & Violet Luminous Atmosphere behind Centerpiece A */}
-        <div className="absolute top-[32%] left-1/2 -translate-x-1/2 w-[960px] h-[620px] rounded-full bg-[radial-gradient(ellipse,rgba(124,58,237,0.30)_0%,rgba(99,102,241,0.18)_45%,transparent_75%)] blur-[100px]" />
-      </div>
-
-      {/* Layer 1: Real-Time 3D Floating Typography Scene with Central A & Dual Orbital Rings */}
+      {/* Layer 1: Real-Time 3D Floating Typography Scene with Central A */}
       <div
         className={`absolute inset-0 z-[1] transition-opacity duration-700 ease-out ${
           sceneReady ? 'opacity-100' : 'opacity-0'
@@ -47,71 +32,6 @@ export const Hero: React.FC<HeroProps> = ({
       >
         <Hero3DScene onSceneReady={() => setSceneReady(true)} />
       </div>
-
-      {/* Layer 2: Planetary Horizon Curvature & Glowing Atmosphere Limb (matching reference image) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[48%] pointer-events-none overflow-hidden select-none z-[2]"
-      >
-        {/* Soft atmospheric blue & purple diffuse bloom */}
-        <div className="absolute inset-x-0 bottom-0 h-[360px] bg-[radial-gradient(ellipse_75%_55%_at_50%_100%,rgba(59,130,246,0.28)_0%,rgba(37,99,235,0.16)_38%,rgba(124,58,237,0.08)_65%,transparent_100%)] blur-[40px]" />
-
-        {/* Curved Planet Sphere Rim (SVG Arc with glowing atmospheric limb) */}
-        <svg
-          viewBox="0 0 1440 320"
-          preserveAspectRatio="none"
-          className="absolute inset-x-0 bottom-0 w-full h-[240px] sm:h-[280px]"
-        >
-          <defs>
-            <linearGradient id="atmosphereGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.95" />
-              <stop offset="12%" stopColor="#60a5fa" stopOpacity="0.85" />
-              <stop offset="30%" stopColor="#2563eb" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#04030a" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="planetBody" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#070817" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#020106" stopOpacity="1" />
-            </linearGradient>
-            <filter id="limbBloom" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="5" result="coloredBlur" />
-              <feMerge>
-                <feMergeNode in="coloredBlur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-          {/* Planet Body Curved Arc */}
-          <path
-            d="M -120 320 Q 720 70 1560 320 L 1560 320 L -120 320 Z"
-            fill="url(#planetBody)"
-          />
-          {/* Glowing Atmospheric Boundary */}
-          <path
-            d="M -120 320 Q 720 70 1560 320"
-            stroke="url(#atmosphereGlow)"
-            strokeWidth="3.5"
-            fill="none"
-            filter="url(#limbBloom)"
-            opacity="0.95"
-          />
-          {/* Outer Atmospheric Haze */}
-          <path
-            d="M -120 320 Q 720 62 1560 320"
-            stroke="#60a5fa"
-            strokeWidth="14"
-            fill="none"
-            opacity="0.22"
-            className="blur-[8px]"
-          />
-        </svg>
-      </div>
-
-      {/* Layer 3: Soft Vignette Scrim (maintains crisp text contrast without washing out colors) */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(4,3,10,0.35)_0%,rgba(4,3,10,0.08)_50%,rgba(4,3,10,0.72)_100%)] z-[3]"
-      />
 
       {/* Right Edge: Section 01 / 02 / 03 Indicator Track (matching reference image) */}
       <aside

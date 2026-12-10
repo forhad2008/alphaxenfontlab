@@ -33,7 +33,7 @@ export const TypefacePlayground: React.FC = () => {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#a5b4fc] mb-2">
-            04 · Interactive Studio Playground
+            Interactive Studio Playground
           </p>
           <h2 className="font-display font-bold text-2xl sm:text-4xl text-white tracking-[-0.025em]">
             Live Typeface Tester

@@ -12,7 +12,7 @@ export const DesignPhilosophy: React.FC = () => {
           {/* Left Column: Heading */}
           <div className="lg:col-span-4 lg:sticky lg:top-24">
             <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#a5b4fc] mb-2 sm:mb-3">
-              04 · Design Philosophy
+              Design Philosophy
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-[2.65rem] leading-[1.1] sm:leading-[1.06] tracking-[-0.025em] text-white text-balance">
               Beyond Conventional Typography
@@ -23,22 +23,19 @@ export const DesignPhilosophy: React.FC = () => {
             </p>
           </div>
 
-          {/* Right Column: Editorial Numbered Index */}
+          {/* Right Column: Editorial Index */}
           <div className="lg:col-span-8 border-t border-white/12">
             {PHILOSOPHY_PILLARS.map((pillar) => (
               <div
-                key={pillar.number}
+                key={pillar.title}
                 className="group py-5 sm:py-8 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl border-b border-white/10 hover:bg-white/[0.02] transition-colors grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-8 items-baseline"
               >
-                <div className="sm:col-span-5 flex items-baseline gap-3 sm:gap-4">
-                  <span className="font-mono text-xs sm:text-sm text-[#93c5fd] tabular-nums shrink-0">
-                    {pillar.number}
-                  </span>
+                <div className="sm:col-span-5">
                   <h3 className="font-display font-bold text-lg sm:text-2xl text-white group-hover:text-[#dbeafe] tracking-[-0.015em] transition-colors">
                     {pillar.title}
                   </h3>
                 </div>
-                <p className="sm:col-span-7 text-xs sm:text-base text-slate-300 leading-relaxed pl-6 sm:pl-0">
+                <p className="sm:col-span-7 text-xs sm:text-base text-slate-300 leading-relaxed">
                   {pillar.description}
                 </p>
               </div>

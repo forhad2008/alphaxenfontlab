@@ -10,7 +10,7 @@ export const ApplicationsSection: React.FC = () => {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         <div className="max-w-2xl mb-8 sm:mb-14">
           <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#a5b4fc] mb-2 sm:mb-3">
-            06 · Creative Domains
+            Creative Domains
           </p>
           <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] sm:leading-[1.06] tracking-[-0.025em] text-white text-balance">
             Typography in Creative Practice
@@ -25,13 +25,10 @@ export const ApplicationsSection: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10">
           {APPLICATION_CATEGORIES.map((item) => (
             <div
-              key={item.index}
+              key={item.title}
               className="group p-4 sm:p-7 bg-[#06050d] hover:bg-[#0a0918] border-r border-b border-white/10 flex flex-col justify-between min-h-[160px] sm:min-h-[220px] transition-colors duration-200"
             >
-              <div className="flex items-start justify-between gap-4">
-                <span className="font-mono text-xs text-[#93c5fd] tabular-nums">
-                  {item.index}
-                </span>
+              <div className="flex items-start justify-end gap-4">
                 <span
                   aria-hidden="true"
                   className="font-display font-extrabold text-2xl sm:text-4xl leading-none text-slate-200 group-hover:text-[#93c5fd] tracking-tight select-none transition-colors duration-200"

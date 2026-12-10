@@ -64,7 +64,7 @@ export const FeaturedTypefaces: React.FC = () => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-white/10">
           <div className="max-w-2xl">
             <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#a5b4fc] mb-2 sm:mb-3">
-              03 · Alphaxen Font Lab Catalog
+              Alphaxen Font Lab Catalog
             </p>
             <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] sm:leading-[1.06] tracking-[-0.025em] text-white text-balance">
               Selected Typefaces
