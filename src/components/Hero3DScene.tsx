@@ -249,12 +249,11 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({ onSceneReady }) => {
     const particles = new THREE.Points(particleGeometry, particleMaterial);
     scene.add(particles);
 
-    const getCenterpieceScale = (tier: 'mobile' | 'tablet' | 'desktop') => {
-      if (tier === 'mobile') return 0.44;
-      if (tier === 'tablet') return 0.55;
-      return 0.66;
-    };
-
+const getCenterpieceScale = (tier: 'mobile' | 'tablet' | 'desktop') => {
+  if (tier === "mobile") return 0.60;
+  if (tier === "tablet") return 0.62;
+  return 0.66;
+};
     const loadedGeometries: THREE.BufferGeometry[] = [];
     const floatingInstances: FloatingGlyphInstance[] = [];
     const centerpieceRig = new THREE.Group();
