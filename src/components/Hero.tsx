@@ -20,10 +20,10 @@ export const Hero: React.FC<HeroProps> = ({
   const [sceneReady, setSceneReady] = useState(false);
 
   return (
-    <section
-      id="home"
-      className="relative min-h-screen supports-[height:100dvh]:min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#04030a] pt-24 sm:pt-28 pb-6 sm:pb-8 border-b border-white/10"
-    >
+      <section
+  id="home"
+  className="relative min-h-[125svh] sm:min-h-screen supports-[height:100dvh]:min-h-[125dvh] sm:supports-[height:100dvh]:min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#04030a] pt-24 sm:pt-28 pb-6 sm:pb-8 border-b border-white/10"
+>
       {/* Layer 1: Real-Time 3D Floating Typography Scene with Central A */}
       <div
         className={`absolute inset-0 z-[1] transition-opacity duration-700 ease-out ${
