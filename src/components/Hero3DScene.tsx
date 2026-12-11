@@ -128,7 +128,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({ onSceneReady }) => {
     const getCameraBaseZ = (tier: 'mobile' | 'tablet' | 'desktop') => {
       if (tier === 'mobile') return 9.8;
       if (tier === 'tablet') return 9.6;
-      return 8.4;
+      return 9.4;
     };
     let cameraBaseZ = getCameraBaseZ(initialTier);
     camera.position.set(0, 0.15, cameraBaseZ);
@@ -250,9 +250,9 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({ onSceneReady }) => {
     scene.add(particles);
 
 const getCenterpieceScale = (tier: 'mobile' | 'tablet' | 'desktop') => {
-  if (tier === "mobile") return 0.70;
-  if (tier === "tablet") return 0.72;
-  return 0.76;
+  if (tier === "mobile") return 0.68;
+  if (tier === "tablet") return 0.64;
+  return 0.64;
 };
     const loadedGeometries: THREE.BufferGeometry[] = [];
     const floatingInstances: FloatingGlyphInstance[] = [];
