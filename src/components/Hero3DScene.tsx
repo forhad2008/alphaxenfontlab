@@ -250,9 +250,9 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({ onSceneReady }) => {
     scene.add(particles);
 
 const getCenterpieceScale = (tier: 'mobile' | 'tablet' | 'desktop') => {
-  if (tier === "mobile") return 0.60;
-  if (tier === "tablet") return 0.62;
-  return 0.66;
+  if (tier === "mobile") return 0.70;
+  if (tier === "tablet") return 0.72;
+  return 0.76;
 };
     const loadedGeometries: THREE.BufferGeometry[] = [];
     const floatingInstances: FloatingGlyphInstance[] = [];
