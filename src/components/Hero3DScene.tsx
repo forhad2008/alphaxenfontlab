@@ -126,7 +126,7 @@ export const Hero3DScene: React.FC<Hero3DSceneProps> = ({ onSceneReady }) => {
     const camera = new THREE.PerspectiveCamera(42, width / Math.max(height, 1), 0.1, 60);
 
     const getCameraBaseZ = (tier: 'mobile' | 'tablet' | 'desktop') => {
-      if (tier === 'mobile') return 11.4;
+      if (tier === 'mobile') return 9.8;
       if (tier === 'tablet') return 9.6;
       return 8.4;
     };
