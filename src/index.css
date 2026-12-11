@@ -398,3 +398,39 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================
+   ALPHAXEN — CINEMATIC GALAXY ATMOSPHERE
+========================================= */
+
+@keyframes galaxyAtmosphereDrift {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.08) translate3d(-0.4%, 0.25%, 0);
+  }
+}
+
+.hero-galaxy-image {
+  opacity: 0.34;
+  transform-origin: center center;
+  animation: galaxyAtmosphereDrift 50s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (max-width: 640px) {
+  .hero-galaxy-image {
+    opacity: 0.27;
+    animation-duration: 65s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-galaxy-image {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}
