@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import {
   ArrowRight,
@@ -20,10 +21,31 @@ export const Hero: React.FC<HeroProps> = ({
   const [sceneReady, setSceneReady] = useState(false);
 
   return (
-   <section
-  id="home"
-  className="relative min-h-[100svh] sm:min-h-screen supports-[height:100dvh]:min-h-[100dvh] sm:supports-[height:100dvh]:min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#04030a] pt-24 sm:pt-28 pb-6 sm:pb-8 border-b border-white/10"
->
+    <section
+      id="home"
+      className="relative min-h-[100svh] sm:min-h-screen supports-[height:100dvh]:min-h-[100dvh] sm:supports-[height:100dvh]:min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#04030a] pt-24 sm:pt-28 pb-6 sm:pb-8 border-b border-white/10"
+    >
+      {/* Layer 0: Cinematic Galaxy Background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      >
+        <img
+          src="/assets/backgrounds/alphaxen-galaxy.webp"
+          alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="hero-galaxy-image absolute inset-0 h-full w-full object-cover object-center"
+        />
+
+        {/* Atmospheric Radial Shading */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(4,3,10,0.08)_0%,rgba(4,3,10,0.42)_65%,rgba(4,3,10,0.78)_100%)]" />
+
+        {/* Cinematic Top and Bottom Shading */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#04030a]/35 via-transparent to-[#04030a]/75" />
+      </div>
+
       {/* Layer 1: Real-Time 3D Floating Typography Scene with Central A */}
       <div
         className={`absolute inset-0 z-[1] transition-opacity duration-700 ease-out ${
@@ -33,12 +55,14 @@ export const Hero: React.FC<HeroProps> = ({
         <Hero3DScene onSceneReady={() => setSceneReady(true)} />
       </div>
 
-      {/* Right Edge: Section 01 / 02 / 03 Indicator Track (matching reference image) */}
+      {/* Right Edge: Section 01 / 02 / 03 Indicator Track */}
       <aside
         aria-hidden="true"
         className="absolute right-6 sm:right-8 lg:right-12 top-1/2 -translate-y-1/2 hidden md:flex flex-col items-center gap-3 text-xs font-mono z-20 select-none pointer-events-none"
       >
-        <span className="text-white font-bold drop-shadow-[0_0_8px_#3b82f6]">01</span>
+        <span className="text-white font-bold drop-shadow-[0_0_8px_#3b82f6]">
+          01
+        </span>
         <span className="w-px h-7 bg-white/25" />
         <span className="text-slate-500">02</span>
         <span className="w-px h-7 bg-white/10" />
@@ -48,6 +72,7 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Layer 4: Centered Cinematic Monolithic Typography */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-8">
         <div className="max-w-4xl mx-auto flex flex-col items-center w-full">
+
           {/* Top Pill Eyebrow */}
           <div className="hero-stage-eyebrow inline-flex items-center px-3.5 sm:px-6 py-1.5 sm:py-2 rounded-full border border-white/20 bg-black/55 backdrop-blur-md text-[9px] sm:text-[11px] font-mono tracking-[0.14em] sm:tracking-[0.24em] uppercase text-slate-300 mb-4 sm:mb-8 shadow-[0_4px_24px_rgba(0,0,0,0.6)] text-center max-w-[94vw] truncate">
             ALPHAXEN FONT LAB &nbsp;·&nbsp; INDEPENDENT TYPE FOUNDRY
@@ -59,7 +84,7 @@ export const Hero: React.FC<HeroProps> = ({
             <span className="block mt-1 sm:mt-2">FORHAD</span>
           </h1>
 
-          {/* Subtitle with highlighted brand */}
+          {/* Subtitle with Highlighted Brand */}
           <p className="hero-stage-title mt-4 sm:mt-7 text-sm sm:text-xl lg:text-2xl font-semibold tracking-[-0.015em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)] max-w-xl">
             Independent Type Designer &amp; Founder of{' '}
             <span className="text-[#818cf8] font-bold drop-shadow-[0_0_12px_rgba(129,140,248,0.5)]">
@@ -67,19 +92,22 @@ export const Hero: React.FC<HeroProps> = ({
             </span>
           </p>
 
-          {/* Supporting description flanked by subtle hairline rules */}
+          {/* Supporting Description with Hairline Rules */}
           <div className="hero-stage-desc mt-3.5 sm:mt-5 flex items-center justify-center gap-3 sm:gap-6 max-w-3xl mx-auto px-2 sm:px-4">
             <div className="hidden sm:block h-px flex-1 max-w-[100px] bg-gradient-to-r from-transparent to-white/25" />
+
             <p className="text-xs sm:text-sm md:text-[15px] text-slate-300 leading-relaxed text-center max-w-2xl drop-shadow-[0_4px_14px_rgba(0,0,0,0.9)]">
               Exploring the future of typography through original typefaces, experimental letterforms,
               geometric structures, and distinctive visual identities.
             </p>
+
             <div className="hidden sm:block h-px flex-1 max-w-[100px] bg-gradient-to-l from-transparent to-white/25" />
           </div>
 
           {/* Action Button Pills */}
           <div className="hero-stage-ctas mt-6 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none">
-            {/* Primary CTA: Glowing Royal Blue to Purple Gradient Pill */}
+
+            {/* Primary CTA */}
             <button
               type="button"
               onClick={onExploreTypefaces}
@@ -91,7 +119,7 @@ export const Hero: React.FC<HeroProps> = ({
               </span>
             </button>
 
-            {/* Secondary CTA: Translucent Dark Pill with Play Circle */}
+            {/* Secondary CTA */}
             <button
               type="button"
               onClick={onAboutFoundry}
@@ -106,13 +134,15 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
       </div>
 
-      {/* Layer 5: Bottom HUD Strip (matching reference image) */}
+      {/* Layer 5: Bottom HUD Strip */}
       <div className="relative z-10 max-w-[1536px] w-full mx-auto px-4 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6 mt-4 sm:mt-0">
-        {/* Bottom Left: 20 Typefaces Pill Badge */}
+
+        {/* Bottom Left: Typefaces Badge */}
         <div className="inline-flex items-center gap-3 px-3.5 sm:px-4 py-2 rounded-full border border-white/15 bg-black/60 backdrop-blur-md text-xs shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
           <span className="w-2 h-2 rounded-full bg-[#60a5fa] shadow-[0_0_10px_#3b82f6] animate-pulse" />
           <span className="font-semibold text-white tabular-nums">20 Typefaces</span>
           <span className="h-3 w-px bg-white/20" />
+
           <button
             type="button"
             onClick={onExploreTypefaces}
@@ -123,7 +153,7 @@ export const Hero: React.FC<HeroProps> = ({
           </button>
         </div>
 
-        {/* Bottom Center: Mouse Scroll Indicator (desktop/tablet) */}
+        {/* Bottom Center: Scroll Indicator */}
         <div className="hidden sm:flex flex-col items-center text-center">
           <button
             type="button"
@@ -134,14 +164,16 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="w-5 h-8 rounded-full border border-white/35 flex justify-center pt-1.5 group-hover:border-white/60 transition-colors">
               <div className="w-1 h-2 rounded-full bg-white/80 animate-bounce" />
             </div>
+
             <span className="mt-2 text-[10px] sm:text-[11px] font-mono tracking-widest text-slate-400 uppercase group-hover:text-white transition-colors">
               Scroll to explore
             </span>
+
             <div className="w-px h-6 bg-gradient-to-b from-white/30 to-transparent mt-2" />
           </button>
         </div>
 
-        {/* Bottom Right: Circular Social Media Links */}
+        {/* Bottom Right: Social Media Links */}
         <div className="flex items-center gap-2 sm:gap-2.5">
           <a
             href="https://www.behance.net/alphaxen"
@@ -152,6 +184,7 @@ export const Hero: React.FC<HeroProps> = ({
           >
             Bē
           </a>
+
           <a
             href="https://dribbble.com"
             target="_blank"
@@ -161,6 +194,7 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <Dribbble className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
+
           <a
             href="https://youtube.com"
             target="_blank"
@@ -170,6 +204,7 @@ export const Hero: React.FC<HeroProps> = ({
           >
             <Youtube className="w-3.5 h-3.5" aria-hidden="true" />
           </a>
+
           <a
             href="https://x.com"
             target="_blank"
