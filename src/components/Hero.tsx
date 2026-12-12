@@ -79,16 +79,16 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* 3D Metallic Name Image */}
-          <h1 className="hero-stage-heading w-[min(92vw,1100px)] max-w-none mx-auto">
-            <img
-              src="/assets/images/name.webp"
-              alt="Abdullaha Forhad"
-              className="block w-full h-auto object-contain"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </h1>
+<h1 className="hero-stage-heading w-[min(92vw,1100px)] max-w-none mx-auto">
+  <img
+    src="/assets/images/name.webp"
+    alt="Abdullaha Forhad"
+    className="block w-full h-auto object-contain"
+    loading="eager"
+    fetchPriority="high"
+    decoding="async"
+  />
+</h1> 
 
           {/* Subtitle with Highlighted Brand */}
           <p className="hero-stage-title mt-4 sm:mt-7 text-sm sm:text-xl lg:text-2xl font-semibold tracking-[-0.015em] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)] max-w-xl">
