@@ -78,10 +78,16 @@ export const Hero: React.FC<HeroProps> = ({
             ALPHAXEN FONT LAB &nbsp;·&nbsp; INDEPENDENT TYPE FOUNDRY
           </div>
 
-          {/* Monolithic 2-Line Heading: ABDULLAHA FORHAD */}
-          <h1 className="hero-stage-heading font-display font-extrabold text-[clamp(2.15rem,6.8vw,5.5rem)] leading-[0.96] sm:leading-[0.92] tracking-[-0.03em] sm:tracking-[-0.035em] text-white uppercase drop-shadow-[0_16px_45px_rgba(0,0,0,0.95)]">
-            <span className="block">ABDULLAHA</span>
-            <span className="block mt-1 sm:mt-2">FORHAD</span>
+          {/* 3D Metallic Name Image */}
+          <h1 className="hero-stage-heading w-[min(92vw,1100px)] max-w-none mx-auto">
+            <img
+              src="/assets/images/name.webp"
+              alt="Abdullaha Forhad"
+              className="block w-full h-auto object-contain"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
           </h1>
 
           {/* Subtitle with Highlighted Brand */}
