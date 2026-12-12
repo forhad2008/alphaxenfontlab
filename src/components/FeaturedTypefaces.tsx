@@ -108,10 +108,11 @@ export const FeaturedTypefaces: React.FC = () => {
           <div className="mt-8 sm:mt-10 border border-white/10 rounded-2xl bg-[#07060f] overflow-hidden shadow-[0_16px_40px_rgba(0,0,0,0.6)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
               {/* Left 7 cols: Full Uncropped 2:1 Flagship Preview */}
-              <button
-                type="button"
-                onClick={() => setInspectedFont(activeFlagship)}
-                aria-label={`Inspect ${activeFlagship.name} flagship specimen`}
+              <a
+                href={activeFlagship.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View ${activeFlagship.name} on MyFonts`}
                 className={`lg:col-span-7 relative w-full aspect-[2/1] flex items-center justify-center border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden cursor-pointer group transition-colors duration-200 ${
                   specimenTheme === 'light' ? 'bg-[#f4f6fa]' : 'bg-[#040309]'
                 }`}
@@ -126,10 +127,10 @@ export const FeaturedTypefaces: React.FC = () => {
                   aria-hidden="true"
                   className="absolute top-3 sm:top-4 right-3 sm:right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#04030a]/85 border border-white/15 text-[11px] font-mono text-slate-200 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity"
                 >
-                  <Maximize2 className="w-3 h-3 text-[#93c5fd]" />
-                  <span>Inspect</span>
+                  <ArrowUpRight className="w-3 h-3 text-[#93c5fd]" />
+                  <span>MyFonts</span>
                 </span>
-              </button>
+              </a>
 
               {/* Right 5 cols: Editorial Spotlight Switcher */}
               <div className="lg:col-span-5 p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6">

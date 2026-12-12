@@ -107,8 +107,12 @@ export const TypefaceSpecimenModal: React.FC<TypefaceSpecimenModalProps> = ({
         </div>
 
         {/* Full Uncropped 2:1 Specimen Preview */}
-        <div
-          className={`w-full aspect-[16/9] sm:aspect-[2/1] flex items-center justify-center border-b border-white/10 transition-colors duration-200 shrink-0 ${
+        <a
+          href={font.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${font.name} on MyFonts`}
+          className={`w-full aspect-[16/9] sm:aspect-[2/1] flex items-center justify-center border-b border-white/10 transition-colors duration-200 shrink-0 cursor-pointer group relative ${
             specimenTheme === 'light' ? 'bg-[#f4f6fa]' : 'bg-[#040309]'
           }`}
         >
@@ -118,7 +122,14 @@ export const TypefaceSpecimenModal: React.FC<TypefaceSpecimenModalProps> = ({
             referrerPolicy="no-referrer"
             className="w-full h-full object-contain object-center"
           />
-        </div>
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#04030a]/90 border border-white/15 text-xs font-mono text-slate-200 opacity-0 group-hover:opacity-100 transition-opacity"
+          >
+            <ArrowUpRight className="w-3.5 h-3.5 text-[#93c5fd]" />
+            <span>Open on MyFonts</span>
+          </span>
+        </a>
 
         {/* Specimen Details & Actions */}
         <div className="px-4 sm:px-8 py-4 sm:py-6 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">

@@ -19,10 +19,11 @@ export const TypefaceCard: React.FC<TypefaceCardProps> = ({
   return (
     <article className="group h-full flex flex-col bg-[#07060f] border border-white/10 hover:border-[#3b82f6]/55 rounded-2xl overflow-hidden transition-colors duration-200">
       {/* Uncropped 2:1 Specimen Image Frame */}
-      <button
-        type="button"
-        onClick={() => onInspect(font)}
-        aria-label={`Inspect ${font.name} specimen`}
+      <a
+        href={font.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View ${font.name} on MyFonts`}
         className={`relative flex items-center justify-center w-full aspect-[2/1] overflow-hidden border-b border-white/10 cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd] ${
           specimenTheme === 'light' ? 'bg-[#f4f6fa]' : 'bg-[#040309]'
         }`}
@@ -52,10 +53,10 @@ export const TypefaceCard: React.FC<TypefaceCardProps> = ({
           aria-hidden="true"
           className="absolute top-2.5 sm:top-3 right-2.5 sm:right-3 inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-md bg-[#04030a]/85 border border-white/15 text-[10px] sm:text-[11px] font-mono text-slate-200 opacity-90 sm:opacity-0 group-hover:opacity-100 transition-opacity duration-150"
         >
-          <Maximize2 className="w-3 h-3 text-[#93c5fd]" />
-          <span>Inspect</span>
+          <ArrowUpRight className="w-3 h-3 text-[#93c5fd]" />
+          <span>MyFonts</span>
         </span>
-      </button>
+      </a>
 
       {/* Architectural Metadata Row */}
       <div className="p-4 sm:p-7 flex-1 flex flex-col justify-between gap-4 sm:gap-5">
