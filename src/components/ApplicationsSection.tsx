@@ -22,11 +22,11 @@ export const ApplicationsSection: React.FC = () => {
         </div>
 
         {/* Clean Swiss 1px Hairline Glyph Matrix */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10">
+        <div className="grid grid-cols-1 min-[440px]:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10">
           {APPLICATION_CATEGORIES.map((item) => (
             <div
               key={item.title}
-              className="group p-4 sm:p-7 bg-[#06050d] hover:bg-[#0a0918] border-r border-b border-white/10 flex flex-col justify-between min-h-[160px] sm:min-h-[220px] transition-colors duration-200"
+              className="group p-4 sm:p-6 lg:p-7 bg-[#06050d] hover:bg-[#0a0918] border-r border-b border-white/10 flex flex-col justify-between min-h-[148px] sm:min-h-[190px] lg:min-h-[215px] transition-colors duration-200"
             >
               <div className="flex items-start justify-end gap-4">
                 <span

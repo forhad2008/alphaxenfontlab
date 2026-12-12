@@ -85,7 +85,7 @@ export const TypefaceCard: React.FC<TypefaceCardProps> = ({
           <button
             type="button"
             onClick={() => onInspect(font)}
-            className="text-xs font-mono uppercase tracking-[0.06em] text-slate-300 hover:text-white transition-colors cursor-pointer py-1 min-h-[36px] inline-flex items-center"
+            className="text-xs font-mono uppercase tracking-[0.06em] text-slate-300 hover:text-white transition-colors cursor-pointer py-1 min-h-[44px] sm:min-h-[40px] inline-flex items-center"
           >
             Quick Specimen
           </button>
@@ -94,7 +94,7 @@ export const TypefaceCard: React.FC<TypefaceCardProps> = ({
             href={font.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#93c5fd] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 py-1 min-h-[36px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#93c5fd] hover:text-white transition-colors duration-150 whitespace-nowrap shrink-0 py-1 min-h-[44px] sm:min-h-[40px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd]"
           >
             <span>MyFonts</span>
             <ArrowUpRight

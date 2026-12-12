@@ -355,29 +355,29 @@
   }
 }
 
-.hero-stage-heading {
-  opacity: 0;
-  animation: heroBlurFocusIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1.50s forwards;
-}
-
 .hero-stage-eyebrow {
   opacity: 0;
-  animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.10s forwards;
+  animation: heroFadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+}
+
+.hero-stage-heading {
+  opacity: 0;
+  animation: heroBlurFocusIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
 }
 
 .hero-stage-title {
   opacity: 0;
-  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.85s forwards;
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards;
 }
 
 .hero-stage-desc {
   opacity: 0;
-  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.20s forwards;
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.30s forwards;
 }
 
 .hero-stage-ctas {
   opacity: 0;
-  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 2.55s forwards;
+  animation: heroFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

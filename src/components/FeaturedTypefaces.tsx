@@ -153,22 +153,22 @@ export const FeaturedTypefaces: React.FC = () => {
                   <span className="block text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.08em] text-slate-400">
                     Featured Flagships
                   </span>
-                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                  <div className="grid grid-cols-1 min-[440px]:grid-cols-3 gap-2">
                     {flagshipReleases.map((item, idx) => (
                       <button
                         key={item.handle}
                         type="button"
                         onClick={() => setSpotlightIndex(idx)}
-                        className={`p-2 sm:p-2.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                        className={`p-2.5 rounded-xl border text-left transition-colors cursor-pointer min-h-[48px] ${
                           spotlightIndex === idx
                             ? 'border-[#3b82f6] bg-[#3b82f6]/15 text-white shadow-[0_0_15px_rgba(59,130,246,0.25)]'
                             : 'border-white/10 bg-white/[0.02] text-slate-400 hover:text-white hover:border-white/25'
                         }`}
                       >
-                        <span className="block font-mono text-[9px] sm:text-[10px] text-[#93c5fd]">
+                        <span className="block font-mono text-[10px] text-[#93c5fd]">
                           0{item.rank}
                         </span>
-                        <span className="block text-[11px] sm:text-xs font-semibold truncate mt-0.5">
+                        <span className="block text-xs font-semibold truncate mt-0.5">
                           {item.name}
                         </span>
                       </button>
@@ -202,7 +202,7 @@ export const FeaturedTypefaces: React.FC = () => {
 
         {/* Architectural Classification Filter Bar - Swipeable on mobile */}
         <div
-          className="mt-8 sm:mt-10 mb-6 sm:mb-8 flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 border-b border-white/10 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="mt-8 sm:mt-10 mb-6 sm:mb-8 flex overflow-x-auto no-scrollbar snap-x snap-mandatory sm:flex-wrap items-center gap-2 border-b border-white/10 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0"
           role="group"
           aria-label="Filter typefaces by classification"
         >
@@ -221,7 +221,7 @@ export const FeaturedTypefaces: React.FC = () => {
                   setActiveFilter(group);
                   setShowAllInAllView(false);
                 }}
-                className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 tabular-nums min-h-[38px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd] ${
+                className={`snap-start px-3.5 sm:px-4 py-2 rounded-xl text-xs font-medium transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 tabular-nums min-h-[44px] sm:min-h-[38px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#93c5fd] ${
                   isActive
                     ? 'bg-[#2563eb] text-white border border-[#60a5fa]/60 shadow-[0_0_15px_rgba(37,99,235,0.4)]'
                     : 'bg-[#07060f] border border-white/10 text-slate-300 hover:text-white hover:border-white/25'
@@ -234,7 +234,7 @@ export const FeaturedTypefaces: React.FC = () => {
         </div>
 
         {/* 2-Column Uncropped Hairline Specimen Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
           {visibleTypefaces.map((font) => (
             <TypefaceCard
               key={font.handle}

@@ -47,7 +47,7 @@ export const ContactSection: React.FC = () => {
           <div className="lg:col-span-5 space-y-6 sm:space-y-8">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.1em] text-[#a5b4fc] mb-2 sm:mb-3">
-                07 · Direct Inquiries
+                Direct Inquiries
               </p>
               <h2 className="font-display font-bold text-2xl sm:text-4xl lg:text-[2.75rem] leading-[1.1] sm:leading-[1.06] tracking-[-0.025em] text-white text-balance">
                 Let&apos;s Create Something Distinctive.
@@ -75,7 +75,7 @@ export const ContactSection: React.FC = () => {
                   type="button"
                   onClick={() => handleCopy(DESIGNER_PROFILE.email, 'email')}
                   aria-label="Copy email address"
-                  className="p-2 sm:p-2.5 rounded-xl border border-white/12 bg-[#07060f] hover:border-[#3b82f6]/55 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center"
+                  className="p-2.5 rounded-xl border border-white/12 bg-[#07060f] hover:border-[#3b82f6]/55 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
                 >
                   {copiedField === 'email' ? (
                     <Check className="w-4 h-4 text-[#93c5fd]" />
@@ -102,7 +102,7 @@ export const ContactSection: React.FC = () => {
                   type="button"
                   onClick={() => handleCopy('+8801342900364', 'whatsapp')}
                   aria-label="Copy WhatsApp number"
-                  className="p-2 sm:p-2.5 rounded-xl border border-white/12 bg-[#07060f] hover:border-[#3b82f6]/55 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center"
+                  className="p-2.5 rounded-xl border border-white/12 bg-[#07060f] hover:border-[#3b82f6]/55 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center"
                 >
                   {copiedField === 'whatsapp' ? (
                     <Check className="w-4 h-4 text-[#93c5fd]" />

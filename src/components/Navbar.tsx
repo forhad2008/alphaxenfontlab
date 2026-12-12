@@ -39,7 +39,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    const onResize = () => {
+      if (window.innerWidth >= 1024 && mobileOpen) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    if (!mobileOpen) {
+      return () => window.removeEventListener('resize', onResize);
+    }
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
@@ -49,6 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
     };
   }, [mobileOpen]);
 
@@ -119,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                   <ChevronDown className="w-3 h-3 text-slate-400 opacity-70" aria-hidden="true" />
                 )}
                 {isActive && (
-                  <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-[#60a5fa] shadow-[0_0_8px_#3b82f6]" />
+                  <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-5 h-[2px] rounded-full bg-[#60a5fa] shadow-[0_0_8px_#3b82f6]" />
                 )}
               </a>
             );
@@ -145,9 +154,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/20 bg-black/60 text-slate-200 hover:text-white hover:border-white/40 transition-colors cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/20 bg-black/60 text-slate-200 hover:text-white hover:border-white/40 transition-colors cursor-pointer"
           >
-            {mobileOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>

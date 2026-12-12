@@ -1,23 +1,39 @@
-import React from 'react';
+import React, { useState } from 'react';
+
+const PORTRAIT_SRC = `${import.meta.env.BASE_URL || './'}photo.png`;
 
 export const AboutDesigner: React.FC = () => {
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
   return (
     <section
       id="about"
-      className="py-14 sm:py-24 border-b border-white/10 bg-[#04030a] relative overflow-hidden"
+      className="py-14 sm:py-20 lg:py-24 border-b border-white/10 bg-[#04030a] relative overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
           {/* Left Column: Authentic Designer Portrait Card & Hairline Specs */}
           <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
             {/* Portrait Frame */}
-            <div className="relative mx-auto max-w-[340px] sm:max-w-none rounded-2xl overflow-hidden border border-white/12 bg-[#07060f] shadow-[0_20px_50px_rgba(0,0,0,0.85)] group">
+            <div className="relative mx-auto max-w-[340px] sm:max-w-[400px] lg:max-w-none rounded-2xl overflow-hidden border border-white/12 bg-[#07060f] shadow-[0_20px_50px_rgba(0,0,0,0.85)] group">
               <div className="aspect-[4/5] w-full overflow-hidden relative">
-                <img
-                  src="https://forhad2008.github.io/alphaxenfontlab/photo.png"
-                  alt="Abdullaha Forhad, founder and independent typeface designer at Alphaxen Font Lab"
-                  className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                />
+                {!portraitFailed ? (
+                  <img
+                    src={PORTRAIT_SRC}
+                    alt="Abdullaha Forhad, founder and independent typeface designer at Alphaxen Font Lab"
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    onError={() => setPortraitFailed(true)}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center bg-[#07060f] p-8 text-center">
+                    <span className="font-display font-extrabold text-6xl text-white/15 tracking-tight">
+                      AF
+                    </span>
+                  </div>
+                )}
                 {/* Gradient Contrast Scrim */}
                 <div
                   aria-hidden="true"

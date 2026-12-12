@@ -80,16 +80,16 @@ export const TypefaceSpecimenModal: React.FC<TypefaceSpecimenModalProps> = ({
               aria-label={`Switch specimen canvas to ${
                 specimenTheme === 'dark' ? 'light' : 'dark'
               } background`}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border border-white/12 bg-white/[0.03] hover:border-[#3b82f6]/60 text-xs font-mono text-slate-200 transition-colors cursor-pointer min-h-[36px]"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-white/12 bg-white/[0.03] hover:border-[#3b82f6]/60 text-xs font-mono text-slate-200 transition-colors cursor-pointer min-h-[44px] min-w-[44px] sm:min-h-[38px]"
             >
               {specimenTheme === 'dark' ? (
                 <>
-                  <Sun className="w-3.5 h-3.5 text-[#93c5fd]" aria-hidden="true" />
+                  <Sun className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#93c5fd]" aria-hidden="true" />
                   <span className="hidden sm:inline">Light Canvas</span>
                 </>
               ) : (
                 <>
-                  <Moon className="w-3.5 h-3.5 text-[#a5b4fc]" aria-hidden="true" />
+                  <Moon className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#a5b4fc]" aria-hidden="true" />
                   <span className="hidden sm:inline">Dark Canvas</span>
                 </>
               )}
@@ -99,7 +99,7 @@ export const TypefaceSpecimenModal: React.FC<TypefaceSpecimenModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close specimen preview"
-              className="p-2 rounded-lg border border-white/12 bg-white/[0.03] hover:border-white/30 text-slate-300 hover:text-white transition-colors cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
+              className="p-2 rounded-lg border border-white/12 bg-white/[0.03] hover:border-white/30 text-slate-300 hover:text-white transition-colors cursor-pointer min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -112,7 +112,7 @@ export const TypefaceSpecimenModal: React.FC<TypefaceSpecimenModalProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`View ${font.name} on MyFonts`}
-          className={`w-full aspect-[16/9] sm:aspect-[2/1] flex items-center justify-center border-b border-white/10 transition-colors duration-200 shrink-0 cursor-pointer group relative ${
+          className={`w-full aspect-[2/1] flex items-center justify-center border-b border-white/10 transition-colors duration-200 shrink-0 cursor-pointer group relative ${
             specimenTheme === 'light' ? 'bg-[#f4f6fa]' : 'bg-[#040309]'
           }`}
         >
