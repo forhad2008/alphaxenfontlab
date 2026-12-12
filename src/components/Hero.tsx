@@ -79,7 +79,8 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
 
           {/* 3D Metallic Name Image */}
-<h1 className="hero-stage-heading w-[min(92vw,1100px)] max-w-none mx-auto">
+          
+<h1 className="hero-stage-heading w-[min(80vw,850px)] max-w-none mx-auto">
   <img
     src="/assets/images/name.webp"
     alt="Abdullaha Forhad"
