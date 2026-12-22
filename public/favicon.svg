@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ax-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090b" />
+      <stop offset="100%" stop-color="#172554" />
+    </linearGradient>
+    <linearGradient id="ax-chrome" x1="14" y1="12" x2="36" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#93c5fd" />
+    </linearGradient>
+    <linearGradient id="ax-cobalt" x1="30" y1="12" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60a5fa" />
+      <stop offset="55%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded dark obsidian studio badge -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#ax-bg)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" fill="none" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1.5" />
+
+  <!-- Right cobalt facet of the sculpted A -->
+  <path d="M32 12 L50 50 H40.8 L32 29.8 Z" fill="url(#ax-cobalt)" />
+
+  <!-- Left chrome-white facet of the sculpted A (overlapping apex for razor crispness) -->
+  <path d="M32 12 L14 50 H23.2 L32 29.8 L36 20.5 Z" fill="url(#ax-chrome)" />
+
+  <!-- Subtle angular crossbar inspired by Alphaxen Font Lab emblem -->
+  <path d="M26.5 39.2 L39.2 33.4 L36.6 40.8 H25.2 Z" fill="#ffffff" />
+</svg>
