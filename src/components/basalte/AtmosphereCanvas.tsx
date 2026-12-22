@@ -91,22 +91,9 @@ export function AtmosphereCanvas({
 
     window.addEventListener('pointermove', handlePointerMove, {passive: true});
 
+    // Keep the wall clean with zero ambient floating dust particles.
+    // Only interactive mist bursts triggered from a vessel detail view populate this array.
     particlesRef.current = [];
-    const ambientCount = prefersReducedMotion ? 10 : 32;
-    for (let i = 0; i < ambientCount; i++) {
-      particlesRef.current.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: -0.12 - Math.random() * 0.28,
-        radius: 0.8 + Math.random() * 1.9,
-        alpha: 0.12 + Math.random() * 0.32,
-        life: Math.random() * 200,
-        maxLife: 999999,
-        color: i % 3 === 0 ? '#e0a458' : '#a8a29e',
-        isBurst: false,
-      });
-    }
 
     let rafId = 0;
 
