@@ -78,9 +78,17 @@ export default function App() {
 
   const [currentPage, setCurrentPage] = useState<PageId>(() => {
     if (typeof window !== 'undefined') {
-      return parseHashToPage(window.location.hash);
+      const parsed = parseHashToPage(window.location.hash);
+      return parsed === 'partner' ? 'home' : parsed;
     }
     return 'home';
+  });
+
+  const [partnerOpen, setPartnerOpen] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return parseHashToPage(window.location.hash) === 'partner';
+    }
+    return false;
   });
 
   const [cursorPos, setCursorPos] = useState({x: -999, y: -999});
@@ -100,10 +108,24 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
+    if (!partnerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [partnerOpen]);
+
+  useEffect(() => {
     const handleHashChange = () => {
       const nextPage = parseHashToPage(window.location.hash);
-      setCurrentPage(nextPage);
       setMobileMenuOpen(false);
+      if (nextPage === 'partner') {
+        setPartnerOpen(true);
+        return;
+      }
+      setPartnerOpen(false);
+      setCurrentPage(nextPage);
       window.scrollTo({top: 0, behavior: 'auto'});
     };
 
@@ -193,6 +215,11 @@ export default function App() {
 
   const navigateTo = useCallback((page: PageId) => {
     setMobileMenuOpen(false);
+    if (page === 'partner') {
+      setPartnerOpen(true);
+      return;
+    }
+    setPartnerOpen(false);
     setCurrentPage(page);
     const targetHash = PAGE_HASH_MAP[page];
     if (window.location.hash !== targetHash) {
@@ -200,6 +227,14 @@ export default function App() {
     }
     window.scrollTo({top: 0, behavior: 'auto'});
   }, []);
+
+  const handleClosePartner = useCallback(() => {
+    setPartnerOpen(false);
+    if (parseHashToPage(window.location.hash) === 'partner') {
+      const returnHash = PAGE_HASH_MAP[currentPage] || '#/';
+      window.history.replaceState(null, '', returnHash);
+    }
+  }, [currentPage]);
 
   const handleSelectFontForInquiry = useCallback(
     (fontTitle: string) => {
@@ -227,18 +262,15 @@ export default function App() {
   const useLightNav = !isDark && (currentPage !== 'home' || isPastHero);
   const showInnerBarSurface = currentPage !== 'home' || isPastHero;
 
-  const isPartnerImmersive = currentPage === 'partner';
-
   return (
     <div
-      className="min-h-screen flex flex-col bg-[#fafaf9] text-[#0a0a0a] dark:bg-[#0c0c0e] dark:text-[#f5f5f4] tracking-[-0.02em] transition-colors duration-300"
+      className="min-h-screen flex flex-col bg-[#fafaf9] text-[#0a0a0a] dark:bg-black dark:text-[#f5f5f4] tracking-[-0.02em] transition-colors duration-300"
       style={{fontFamily: "'Inter', 'Noto Sans Bengali', sans-serif"}}
     >
-      {!isPartnerImmersive && (
-        <nav
+      <nav
           className={`fixed top-0 left-0 right-0 z-[100] flex items-center justify-between gap-3 md:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6 p-4 sm:p-5 transition-colors ${
             showInnerBarSurface
-              ? 'bg-[#fafaf9]/90 dark:bg-[#0c0c0e]/90 backdrop-blur-md border-b border-black/10 dark:border-white/10'
+              ? 'bg-[#fafaf9]/90 dark:bg-black/90 backdrop-blur-md border-b border-black/10 dark:border-white/10'
               : ''
           }`}
         >
@@ -263,7 +295,7 @@ export default function App() {
           className={`hidden md:flex lg:justify-self-center backdrop-blur-md rounded-full px-1.5 lg:px-2 py-1.5 lg:py-2 items-center gap-0.5 lg:gap-1 shrink-0 transition-colors border ${
             useLightNav
               ? 'bg-white/85 border-black/15 shadow-sm'
-              : 'bg-white/20 border-white/30'
+              : 'bg-white/[0.08] border-white/15'
           }`}
         >
           {NAV_ITEMS.map((item) => {
@@ -284,7 +316,7 @@ export default function App() {
                       : 'text-black/75 hover:bg-black/10 hover:text-black'
                     : isActive
                       ? 'bg-white text-gray-900 font-semibold'
-                      : 'text-white/85 hover:bg-white/20 hover:text-white'
+                      : 'text-white/80 hover:bg-white/10 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -315,16 +347,15 @@ export default function App() {
           className={`md:hidden flex items-center justify-center w-10 h-10 rounded-full backdrop-blur-md transition-colors shrink-0 cursor-pointer border ${
             useLightNav
               ? 'bg-white/85 border-black/15 text-black hover:bg-black/5'
-              : 'bg-white/20 border-white/30 text-white hover:bg-white/30'
+              : 'bg-white/[0.08] border-white/15 text-white hover:bg-white/15'
           }`}
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </nav>
-      )}
 
-      {!isPartnerImmersive && mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-4 top-20 z-[110] rounded-2xl bg-neutral-950/95 border border-white/20 text-white backdrop-blur-xl p-4 shadow-2xl">
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-x-4 top-20 z-[110] rounded-2xl bg-black/95 border border-white/15 text-white backdrop-blur-xl p-4 shadow-2xl">
           <div className="flex flex-col gap-1">
             <a
               href="#/"
@@ -448,17 +479,9 @@ export default function App() {
             initialClientName={brandNameDraft}
           />
         )}
-        {currentPage === 'partner' && (
-          <PartnerPage
-            isDark={isDark}
-            onToggleTheme={toggleTheme}
-            onNavigate={navigateTo}
-          />
-        )}
       </div>
 
-      {!isPartnerImmersive && (
-      <footer className="bg-[#fafaf9] border-t border-black/10 text-black/65 dark:bg-[#0c0c0e] dark:border-white/10 dark:text-white/65 py-10 px-5 sm:px-10 md:px-14 transition-colors duration-300">
+      <footer className="bg-[#fafaf9] border-t border-black/10 text-black/65 dark:bg-black dark:border-white/10 dark:text-white/65 py-10 px-5 sm:px-10 md:px-14 transition-colors duration-300">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm">
           <a
             href="#/"
@@ -521,6 +544,14 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {partnerOpen && (
+        <PartnerPage
+          isDark={isDark}
+          onToggleTheme={toggleTheme}
+          onNavigate={navigateTo}
+          onClose={handleClosePartner}
+        />
       )}
 
       <SampleNotesModal

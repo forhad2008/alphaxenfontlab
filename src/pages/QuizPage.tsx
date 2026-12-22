@@ -15,7 +15,7 @@ export function QuizPage({
   onRecommendEnroll,
 }: QuizPageProps) {
   return (
-    <main className="bg-[#fafaf9] text-[#0a0a0a] dark:bg-[#0c0c0e] dark:text-[#f5f5f4] transition-colors duration-300 px-5 sm:px-10 md:px-14 pb-20 sm:pb-28">
+    <main className="bg-[#fafaf9] text-[#0a0a0a] dark:bg-black dark:text-[#f5f5f4] transition-colors duration-300 px-5 sm:px-10 md:px-14 pb-20 sm:pb-28">
       <PageHeader
         kicker="03. Typography &amp; Licensing Quiz"
         titlePrefix="Test your craft in"

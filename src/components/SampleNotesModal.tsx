@@ -72,7 +72,7 @@ export function SampleNotesModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-black/15 bg-white text-black dark:border-white/15 dark:bg-[#0f1014] dark:text-white p-6 sm:p-8 shadow-2xl"
+        className="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-black/15 bg-white text-black dark:border-white/15 dark:bg-[#050505] dark:text-white p-6 sm:p-8 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 pb-5 border-b border-black/10 dark:border-white/10">
@@ -112,7 +112,7 @@ export function SampleNotesModal({
           href={font.buyUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group block mt-6 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-neutral-900"
+          className="group block mt-6 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-black"
           aria-label={`Buy ${font.title} on MyFonts`}
         >
           <div className="aspect-[2/1] w-full overflow-hidden">

@@ -24,8 +24,8 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#fafaf9] text-[#0a0a0a] dark:bg-[#0c0c0e] dark:text-[#f5f5f4] flex items-center justify-center p-6">
-          <div className="max-w-md w-full rounded-2xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#121215] p-7 space-y-4">
+        <div className="min-h-screen bg-[#fafaf9] text-[#0a0a0a] dark:bg-black dark:text-[#f5f5f4] flex items-center justify-center p-6">
+          <div className="max-w-md w-full rounded-2xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#050505] p-7 space-y-4">
             <p className="text-xs font-medium text-[#1d4ed8] dark:text-[#60a5fa]">
               Unexpected Error
             </p>

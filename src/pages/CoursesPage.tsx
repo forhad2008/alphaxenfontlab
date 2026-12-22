@@ -64,7 +64,7 @@ export function CoursesPage({
   }, [fonts, category, query, sortBy]);
 
   return (
-    <main className="bg-[#fafaf9] text-[#0a0a0a] dark:bg-[#0c0c0e] dark:text-[#f5f5f4] transition-colors duration-300 px-5 sm:px-10 md:px-14 pb-20 sm:pb-28">
+    <main className="bg-[#fafaf9] text-[#0a0a0a] dark:bg-black dark:text-[#f5f5f4] transition-colors duration-300 px-5 sm:px-10 md:px-14 pb-20 sm:pb-28">
       <PageHeader
         kicker="01. Complete Top 16 Catalog"
         titlePrefix="Explore bestselling"
@@ -122,7 +122,7 @@ export function CoursesPage({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort fonts"
-              className="px-3.5 py-2 rounded-xl bg-white border border-black/15 text-xs sm:text-sm text-black focus:outline-none focus:border-black/45 dark:bg-[#141414] dark:border-white/15 dark:text-white dark:focus:border-white/45"
+              className="px-3.5 py-2 rounded-xl bg-white border border-black/15 text-xs sm:text-sm text-black focus:outline-none focus:border-black/45 dark:bg-[#050505] dark:border-white/15 dark:text-white dark:focus:border-white/45"
             >
               <option value="bestseller">Sort: Bestselling</option>
               <option value="price-asc">Price: Low to High</option>
@@ -155,7 +155,7 @@ export function CoursesPage({
             {visibleFonts.map((font) => (
               <article
                 key={font.id}
-                className="bg-white dark:bg-[#121215] flex flex-col justify-between transition-colors group"
+                className="bg-white dark:bg-[#050505] flex flex-col justify-between transition-colors group"
               >
                 <div>
                   <a
@@ -163,7 +163,7 @@ export function CoursesPage({
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Buy ${font.title} (${font.priceLabel}) on MyFonts`}
-                    className="block relative aspect-[2/1] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-black/10 dark:border-white/10"
+                    className="block relative aspect-[2/1] w-full overflow-hidden bg-neutral-100 dark:bg-black border-b border-black/10 dark:border-white/10"
                   >
                     <img
                       src={font.image}

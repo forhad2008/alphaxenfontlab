@@ -35,7 +35,7 @@ interface GlyphLabSectionProps {
 }
 
 const PAGE_BG_LIGHT = '#fafaf9';
-const PAGE_BG_DARK = '#0c0c0e';
+const PAGE_BG_DARK = '#000000';
 
 const FINISH_CONFIGS: Record<
   FinishPreset,
@@ -748,7 +748,7 @@ export function GlyphLabSection({
       className="scroll-mt-20 border-t border-black/10 dark:border-white/10"
     >
       {/* Full-width Studio 3D Stage */}
-      <div className="relative w-full h-[460px] sm:h-[560px] lg:h-[640px] overflow-hidden bg-[#fafaf9] dark:bg-[#0c0c0e] transition-colors duration-300">
+      <div className="relative w-full h-[460px] sm:h-[560px] lg:h-[640px] overflow-hidden bg-[#fafaf9] dark:bg-black transition-colors duration-300">
         {fallbackMode ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center px-6">
             <Sparkles className="w-8 h-8 text-[#1d4ed8] dark:text-[#60a5fa]" aria-hidden="true" />
@@ -781,7 +781,7 @@ export function GlyphLabSection({
             onSubmit={handleBrandSubmit}
             className="pointer-events-auto w-full flex items-center gap-1.5 sm:gap-2 p-1.5 pl-3.5 sm:pl-4 rounded-full border shadow-lg"
             style={{
-              backgroundColor: isDark ? 'rgba(18,18,21,0.94)' : 'rgba(255,255,255,0.96)',
+              backgroundColor: isDark ? 'rgba(6,6,8,0.96)' : 'rgba(255,255,255,0.96)',
               borderColor: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(10,10,10,0.14)',
             }}
           >
@@ -835,7 +835,7 @@ export function GlyphLabSection({
               aria-label="3D Glyph Lab Controls"
               className="w-[272px] sm:w-[292px] rounded-2xl border shadow-2xl overflow-hidden"
               style={{
-                backgroundColor: isDark ? 'rgba(18,18,21,0.96)' : 'rgba(255,255,255,0.97)',
+                backgroundColor: isDark ? 'rgba(6,6,8,0.97)' : 'rgba(255,255,255,0.97)',
                 borderColor: isDark ? 'rgba(255,255,255,0.16)' : 'rgba(10,10,10,0.14)',
                 color: isDark ? '#f5f5f4' : '#0a0a0a',
               }}
@@ -992,7 +992,7 @@ export function GlyphLabSection({
                   ? '#ffffff'
                   : '#0a0a0a'
                 : isDark
-                  ? 'rgba(18,18,21,0.92)'
+                  ? 'rgba(6,6,8,0.96)'
                   : 'rgba(255,255,255,0.95)',
               borderColor: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(10,10,10,0.16)',
               color: dockOpen

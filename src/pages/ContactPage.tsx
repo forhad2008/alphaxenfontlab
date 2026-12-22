@@ -120,7 +120,7 @@ export function ContactPage({
   const inquirySubject = `${FOUNDRY_NAME} Inquiry — ${selectedFont} (${licenseScope})`;
 
   return (
-    <main className="bg-[#fafaf9] text-[#0a0a0a] dark:bg-[#0c0c0e] dark:text-[#f5f5f4] transition-colors duration-300 px-5 sm:px-10 md:px-14 pb-20 sm:pb-28">
+    <main className="bg-[#fafaf9] text-[#0a0a0a] dark:bg-black dark:text-[#f5f5f4] transition-colors duration-300 px-5 sm:px-10 md:px-14 pb-20 sm:pb-28">
       <PageHeader
         kicker="05. Contact &amp; Custom Licensing"
         titlePrefix="Connect with"
@@ -135,7 +135,7 @@ export function ContactPage({
       <section className="max-w-6xl mx-auto pt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <div className="lg:col-span-5 space-y-6">
           <div className="relative pb-9">
-            <div className="rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-neutral-900">
+            <div className="rounded-xl overflow-hidden border border-black/10 dark:border-white/10 bg-neutral-100 dark:bg-black">
               <img
                 src={FOUNDRY_BANNER}
                 alt={`${FOUNDRY_NAME} studio banner`}
@@ -148,7 +148,7 @@ export function ContactPage({
                 src={FOUNDRY_LOGO}
                 alt={`${FOUNDRY_NAME} profile logo`}
                 referrerPolicy="no-referrer"
-                className="w-20 h-20 sm:w-22 sm:h-22 rounded-full object-cover border-4 border-[#fafaf9] dark:border-[#0c0c0e] shadow-md bg-neutral-900 shrink-0"
+                className="w-20 h-20 sm:w-22 sm:h-22 rounded-full object-cover border-4 border-[#fafaf9] dark:border-black shadow-md bg-black shrink-0"
               />
               <div className="pb-1">
                 <p className="font-playfair italic text-lg text-black dark:text-white leading-tight">
@@ -307,7 +307,7 @@ export function ContactPage({
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-[#121215] p-6 sm:p-9 transition-colors">
+        <div className="lg:col-span-7 rounded-2xl border border-black/10 bg-white dark:border-white/12 dark:bg-[#050505] p-6 sm:p-9 transition-colors">
           <h2 className="text-2xl font-medium text-black dark:text-white">
             Custom Type &amp; Licensing Inquiry
           </h2>
@@ -409,7 +409,7 @@ export function ContactPage({
                   id="font-select"
                   value={selectedFont}
                   onChange={(e) => onChangeFont(e.target.value)}
-                  className="w-full rounded-xl bg-[#fafaf9] border border-black/20 px-4 py-3 text-sm text-black focus:outline-none focus:border-[#1d4ed8] dark:bg-[#141418] dark:border-white/20 dark:text-white dark:focus:border-[#60a5fa]"
+                  className="w-full rounded-xl bg-[#fafaf9] border border-black/20 px-4 py-3 text-sm text-black focus:outline-none focus:border-[#1d4ed8] dark:bg-black dark:border-white/20 dark:text-white dark:focus:border-[#60a5fa]"
                 >
                   {fonts.map((font) => (
                     <option key={font.id} value={font.title}>

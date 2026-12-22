@@ -130,7 +130,7 @@ export function HomePage({
         </div>
       </section>
 
-      <main className="bg-[#fafaf9] text-[#0a0a0a] dark:bg-[#0c0c0e] dark:text-[#f5f5f4] transition-colors duration-300">
+      <main className="bg-[#fafaf9] text-[#0a0a0a] dark:bg-black dark:text-[#f5f5f4] transition-colors duration-300">
         {/* 01. Top 16 Bestselling Fonts */}
         <section
           id="top-fonts"
@@ -184,7 +184,7 @@ export function HomePage({
               {fonts.map((font) => (
                 <article
                   key={font.id}
-                  className="bg-white dark:bg-[#121215] border border-black/[0.08] dark:border-white/[0.08] rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-black/25 dark:hover:border-white/25 hover:shadow-lg hover:shadow-black/[0.04] dark:hover:shadow-black/30 group"
+                  className="bg-white dark:bg-[#050505] border border-black/[0.08] dark:border-white/[0.12] rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-black/25 dark:hover:border-white/30 hover:shadow-lg hover:shadow-black/[0.04] dark:hover:shadow-black/60 group"
                 >
                   <div>
                     <a
@@ -192,7 +192,7 @@ export function HomePage({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Buy ${font.title} (${font.priceLabel}) on MyFonts`}
-                      className="block relative aspect-[2/1] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-black/[0.06] dark:border-white/[0.06] focus-visible:outline-2 focus-visible:outline-[#1d4ed8]"
+                      className="block relative aspect-[2/1] w-full overflow-hidden bg-neutral-100 dark:bg-black border-b border-black/[0.06] dark:border-white/[0.08] focus-visible:outline-2 focus-visible:outline-[#1d4ed8]"
                     >
                       <img
                         src={font.image}
@@ -318,7 +318,7 @@ export function HomePage({
             </div>
 
             <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-7 rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-[#121215] p-7 sm:p-9 flex flex-col justify-between gap-6">
+              <div className="lg:col-span-7 rounded-2xl border border-black/10 bg-white dark:border-white/12 dark:bg-[#050505] p-7 sm:p-9 flex flex-col justify-between gap-6">
                 <div>
                   <p className="text-xs font-medium text-[#1d4ed8] dark:text-[#60a5fa] tabular-nums">
                     03. Typography &amp; Licensing Quiz
@@ -351,7 +351,7 @@ export function HomePage({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-[#121215] p-7 sm:p-9 flex flex-col justify-between gap-6">
+              <div className="lg:col-span-5 rounded-2xl border border-black/10 bg-white dark:border-white/12 dark:bg-[#050505] p-7 sm:p-9 flex flex-col justify-between gap-6">
                 <div className="space-y-3">
                   <p className="text-xs font-medium text-[#1d4ed8] dark:text-[#60a5fa] tabular-nums">
                     04. Custom Type &amp; Inquiries
