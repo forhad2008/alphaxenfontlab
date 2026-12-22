@@ -227,18 +227,21 @@ export default function App() {
   const useLightNav = !isDark && (currentPage !== 'home' || isPastHero);
   const showInnerBarSurface = currentPage !== 'home' || isPastHero;
 
+  const isPartnerImmersive = currentPage === 'partner';
+
   return (
     <div
       className="min-h-screen flex flex-col bg-[#fafaf9] text-[#0a0a0a] dark:bg-[#0c0c0e] dark:text-[#f5f5f4] tracking-[-0.02em] transition-colors duration-300"
       style={{fontFamily: "'Inter', 'Noto Sans Bengali', sans-serif"}}
     >
-      <nav
-        className={`fixed top-0 left-0 right-0 z-[100] flex items-center justify-between gap-3 md:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6 p-4 sm:p-5 transition-colors ${
-          showInnerBarSurface
-            ? 'bg-[#fafaf9]/90 dark:bg-[#0c0c0e]/90 backdrop-blur-md border-b border-black/10 dark:border-white/10'
-            : ''
-        }`}
-      >
+      {!isPartnerImmersive && (
+        <nav
+          className={`fixed top-0 left-0 right-0 z-[100] flex items-center justify-between gap-3 md:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6 p-4 sm:p-5 transition-colors ${
+            showInnerBarSurface
+              ? 'bg-[#fafaf9]/90 dark:bg-[#0c0c0e]/90 backdrop-blur-md border-b border-black/10 dark:border-white/10'
+              : ''
+          }`}
+        >
         <a
           href="#/"
           onClick={(e) => {
@@ -318,8 +321,9 @@ export default function App() {
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </nav>
+      )}
 
-      {mobileMenuOpen && (
+      {!isPartnerImmersive && mobileMenuOpen && (
         <div className="md:hidden fixed inset-x-4 top-20 z-[110] rounded-2xl bg-neutral-950/95 border border-white/20 text-white backdrop-blur-xl p-4 shadow-2xl">
           <div className="flex flex-col gap-1">
             <a
@@ -453,6 +457,7 @@ export default function App() {
         )}
       </div>
 
+      {!isPartnerImmersive && (
       <footer className="bg-[#fafaf9] border-t border-black/10 text-black/65 dark:bg-[#0c0c0e] dark:border-white/10 dark:text-white/65 py-10 px-5 sm:px-10 md:px-14 transition-colors duration-300">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm">
           <a
@@ -495,11 +500,7 @@ export default function App() {
                 e.preventDefault();
                 navigateTo('partner');
               }}
-              className={`transition-colors whitespace-nowrap ${
-                currentPage === 'partner'
-                  ? 'text-black dark:text-white font-medium'
-                  : 'hover:text-black dark:hover:text-white'
-              }`}
+              className="transition-colors whitespace-nowrap hover:text-black dark:hover:text-white"
             >
               Partner
             </a>
@@ -520,6 +521,7 @@ export default function App() {
           </div>
         </div>
       </footer>
+      )}
 
       <SampleNotesModal
         font={activeSpecimenFont}

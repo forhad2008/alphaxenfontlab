@@ -6,6 +6,7 @@ import {
   Minimize2,
   Volume2,
   VolumeX,
+  X,
 } from 'lucide-react';
 import {buildWhatsAppUrl, FOUNDRY_NAME} from '../../data/foundryData';
 import {NICHE_VESSELS} from '../../data/niches';
@@ -17,10 +18,14 @@ import {WorldStage, type WorldStageHandle} from './WorldStage';
 
 interface BasalteSponsorSectionProps {
   standalone?: boolean;
+  immersive?: boolean;
+  onClose?: () => void;
 }
 
 export function BasalteSponsorSection({
   standalone = false,
+  immersive = false,
+  onClose,
 }: BasalteSponsorSectionProps = {}) {
   const worldRef = useRef<WorldStageHandle | null>(null);
   const scopeRef = useRef<HTMLDivElement | null>(null);
@@ -108,6 +113,8 @@ export function BasalteSponsorSection({
           handleBackToWall();
         } else if (isFullscreen) {
           setIsFullscreen(false);
+        } else if (immersive && onClose) {
+          onClose();
         }
       }
       if (currentIndex >= 0 && e.key === 'ArrowRight') handleStep(1);
@@ -115,7 +122,70 @@ export function BasalteSponsorSection({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [currentIndex, isFullscreen, handleBackToWall, handleStep]);
+  }, [currentIndex, isFullscreen, immersive, onClose, handleBackToWall, handleStep]);
+
+  if (immersive) {
+    return (
+      <div
+        ref={scopeRef}
+        className="basalte-sponsor-scope fixed inset-0 z-[120] w-screen overflow-hidden select-none bg-[#0b0a0c]"
+        style={{height: '100dvh'}}
+      >
+        {/* Minimal Close Button Only */}
+        <div className="pointer-events-none absolute top-4 right-4 sm:top-5 sm:right-6 z-40">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close showcase"
+            className="pointer-events-auto inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-white text-[#0a0a0a] hover:bg-blue-50 text-xs font-semibold shadow-lg transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+            <span>Close</span>
+          </button>
+        </div>
+
+        <AtmosphereCanvas burstEvent={burstEvent} />
+
+        <WorldStage
+          ref={worldRef}
+          litIndex={litIndex}
+          currentIndex={currentIndex}
+          onHoverChange={handleHoverChange}
+          onEnterRequest={handleEnterNiche}
+          onEnterComplete={(idx) => {
+            setCurrentIndex(idx);
+            setLitIndex(idx);
+            setAccent(idx);
+            requestAnimationFrame(() => setSheetVisible(true));
+          }}
+          onExitStart={() => {
+            setSheetVisible(false);
+          }}
+          onExitComplete={() => {
+            setCurrentIndex(-1);
+            setLitIndex(-1);
+          }}
+          onStepChange={(idx) => {
+            setCurrentIndex(idx);
+            setLitIndex(idx);
+            setAccent(idx);
+            soundEngine.playChord(NICHE_VESSELS[idx].chordHz);
+            requestAnimationFrame(() => setSheetVisible(true));
+          }}
+        />
+
+        <DetailSheet
+          vessel={activeVessel}
+          visible={sheetVisible}
+          isFavorite={activeVessel ? favorites.includes(activeVessel.id) : false}
+          onBack={handleBackToWall}
+          onStep={handleStep}
+          onMistBurst={triggerMistBurst}
+          onToggleFavorite={handleToggleFavorite}
+        />
+      </div>
+    );
+  }
 
   return (
     <section
